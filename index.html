@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juan Ignacio Rosales | Soporte Técnico IT & Soluciones con IA</title>
+  <meta name="description" content="Portfolio profesional de Juan Ignacio Rosales. Más de 11 años en infraestructura crítica y monitoreo, desarrollo web asistido por IA y automatización." />
+  
+  <!-- Tipografías Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              950: '#070B14',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-300">
+
+  <!-- Fondo decorativo sutil con grilla técnica y brillos -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:28px_28px] opacity-60 dark:opacity-40"></div>
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/15 dark:bg-cyan-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-emerald-500/15 dark:bg-emerald-500/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- NAVEGACIÓN SUPERIOR -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Marca / Terminal -->
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-slate-950 font-mono font-bold text-sm shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          JIR
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-sm sm:text-base tracking-tight leading-none">Juan Ignacio Rosales</span>
+          <span class="font-mono text-[11px] text-cyan-600 dark:text-cyan-400 mt-0.5">IT Ops &amp; AI Solutions</span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#experiencia" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Experiencia</a>
+        <a href="#proyectos" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Proyectos</a>
+        <a href="#habilidades" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Stack Técnico</a>
+        <a href="#formacion" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Formación</a>
+        <a href="#contacto" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Controles Derecha (Tema + Menú Mobile) -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" aria-label="Cambiar tema claro/oscuro" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 transition-all">
+          <!-- Icono Sol (visible en dark) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Icono Luna (visible en light) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="https://wa.me/5492325415779" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md shadow-emerald-600/20 transition-all">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          Disponible
+        </a>
+
+        <button id="mobileMenuBtn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Mobile Desplegable -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-2">
+      <a href="#experiencia" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Experiencia</a>
+      <a href="#proyectos" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Proyectos</a>
+      <a href="#habilidades" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Stack Técnico</a>
+      <a href="#formacion" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Formación</a>
+      <a href="#contacto" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Contacto</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- 1. HERO SECTION -->
+    <section id="inicio" class="pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Columna Principal -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-700 dark:text-cyan-300 font-mono text-xs">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            San Andrés de Giles, Buenos Aires • 100% Remoto o Híbrido
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+            Juan Ignacio <span class="bg-gradient-to-r from-cyan-500 to-emerald-400 bg-clip-text text-transparent">Rosales</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl font-semibold text-slate-700 dark:text-slate-200 font-mono">
+            Soporte Técnico IT Senior <span class="text-cyan-500">|</span> Soluciones con IA &amp; Automatización
+          </p>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+            Más de <strong class="text-slate-900 dark:text-white font-semibold">11 años administrando infraestructura crítica y centros de monitoreo</strong>, combinados con el desarrollo ágil de aplicaciones web, sistemas locales y flujos automatizados asistidos por Inteligencia Artificial.
+          </p>
+
+          <!-- Botones CTA -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#proyectos" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm shadow-lg shadow-cyan-600/25 transition-all hover:-translate-y-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+              </svg>
+              Ver Proyectos
+            </a>
+
+            <a href="https://wa.me/5492325415779" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              Contactar por WhatsApp
+            </a>
+
+            <a href="mailto:juanirosales20@gmail.com" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all hover:-translate-y-0.5">
+              <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              Enviar Email
+            </a>
+
+            <a href="https://github.com/Juanirosales" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all hover:-translate-y-0.5">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Tarjeta Resumen Técnico (Terminal Card) -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden text-slate-200">
+            <div class="px-4 py-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">status_perfil.json</span>
+            </div>
+            <div class="p-5 font-mono text-xs sm:text-sm space-y-3 leading-relaxed">
+              <div>
+                <span class="text-cyan-400">"experiencia_it"</span>: <span class="text-emerald-400">"+11 años (2015–Act)"</span>,
+              </div>
+              <div>
+                <span class="text-cyan-400">"especialidad"</span>: [
+                <div class="pl-4 text-slate-300">
+                  "Soporte &amp; Servidores",<br />
+                  "Apps Web &amp; Local-First",<br />
+                  "Automatización n8n / IA"
+                </div>
+                ],
+              </div>
+              <div>
+                <span class="text-cyan-400">"produccion"</span>: <span class="text-amber-300">"menugiles.com.ar"</span>,
+              </div>
+              <div>
+                <span class="text-cyan-400">"modalidad"</span>: <span class="text-emerald-400">"Remoto / Híbrido"</span>
+              </div>
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                <span>UNSAdA • Analista Informática</span>
+                <span class="text-emerald-400 font-semibold">● Online</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXPERIENCIA PROFESIONAL -->
+    <section id="experiencia" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold">01 // Trayectoria</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Experiencia Profesional</h2>
+      </div>
+
+      <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-4 space-y-8">
+        <!-- Puesto 1 -->
+        <div class="relative pl-7 sm:pl-9">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+          <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:border-cyan-500/40 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                  Supervisor de Centro de Monitoreo y Encargado de Mantenimiento Técnico
+                </h3>
+                <p class="text-sm font-medium text-cyan-600 dark:text-cyan-400 mt-0.5">
+                  Municipalidad de San Andrés de Giles
+                </p>
+              </div>
+              <span class="inline-flex items-center self-start px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-medium shrink-0">
+                Octubre 2015 – Actualidad
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Supervisión operativa en entorno continuo 24/7, mantenimiento preventivo y correctivo de estaciones de operación y servidores, diagnóstico de hardware/software crítico, recuperación de sistemas (Windows, Linux, WinPE, Ventoy) y creación de herramientas internas de trazabilidad.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Infraestructura Crítica</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Servidores &amp; Hardware</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Windows / Linux / WinPE</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Next.js + SQLite Interno</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Puesto 2 -->
+        <div class="relative pl-7 sm:pl-9">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+          <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:border-emerald-500/40 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                  Docente de Robótica y Nuevas Tecnologías (NTICx)
+                </h3>
+                <p class="text-sm font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">
+                  Colegio Los Robles — San Andrés de Giles
+                </p>
+              </div>
+              <span class="inline-flex items-center self-start px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-medium shrink-0">
+                Marzo 2026 – Actualidad
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Dictado en nivel primario (6° grado) y secundario (1° a 6° año), preparación de alumnos para certificaciones externas UTN, desarrollo de proyectos con Arduino, sensores, LEGO Mindstorms EV3, mBlock y C++, además del mantenimiento informático preventivo del laboratorio escolar.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Certificaciones UTN</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Arduino &amp; C++</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">LEGO Mindstorms EV3</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Soporte Laboratorio IT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROYECTOS DESTACADOS (CON FILTRO INTERACTIVO) -->
+    <section id="proyectos" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold">02 // Implementaciones Reales</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Proyectos Destacados</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Soluciones web en producción, sistemas locales sin nube y flujos automatizados con IA.
+          </p>
+        </div>
+
+        <!-- Botones de Filtro -->
+        <div id="filterButtons" class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar proyectos por categoría">
+          <button data-filter="todos" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white shadow-sm transition-all">
+            Todos (5)
+          </button>
+          <button data-filter="web" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all">
+            Web &amp; SaaS
+          </button>
+          <button data-filter="local" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all">
+            Sistemas Locales
+          </button>
+          <button data-filter="ia" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all">
+            Automatización &amp; IA
+          </button>
+        </div>
+      </div>
+
+      <!-- Grilla de Proyectos -->
+      <div id="projectsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Proyecto 1: Menú Giles -->
+        <article data-category="web" class="project-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-sm transition-all duration-300">
+          <div>
+            <button type="button" data-preview="./assets/img/menugiles.png" data-caption="Menú Giles — Plataforma web de pedidos online en producción (menugiles.com.ar)" class="preview-trigger block w-full mb-5 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 aspect-[16/10] relative text-left focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              <img src="./assets/img/menugiles.png" alt="Captura de pantalla de Menú Giles en producción" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-slate-950/75 backdrop-blur-sm text-[10px] font-mono text-slate-200 opacity-0 group-hover:opacity-100 transition-opacity">
+                Ampliar ↗
+              </span>
+            </button>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] font-semibold">
+                ● En Producción • Web &amp; SaaS
+              </span>
+              <a href="https://menugiles.com.ar" target="_blank" rel="noopener noreferrer" aria-label="Visitar Menú Giles" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-cyan-500 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                </svg>
+              </a>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+              Menú Giles
+            </h3>
+            <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-3">
+              Plataforma Web de Pedidos Online y Directorio Comercial
+            </p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Plataforma gastronómica local en producción con autenticación privada por comercio, pedidos automatizados por WhatsApp, comandas térmicas (Xprinter X58) y panel administrativo instalable (PWA).
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Next.js / Web</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Supabase</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Netlify</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">WhatsApp API</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Xprinter X58</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">PWA</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <a href="https://menugiles.com.ar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline">
+                Visitar menugiles.com.ar →
+              </a>
+              <span class="text-[11px] font-mono text-slate-400">Repo privado</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 2: Sistema de Registro y Búsqueda de Incidentes -->
+        <article data-category="local" class="project-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-sm transition-all duration-300">
+          <div>
+            <button type="button" data-preview="./assets/img/sistema-monitoreo.png" data-caption="Sistema local de registro y búsqueda operativa en red LAN (captura con datos de demostración)" class="preview-trigger block w-full mb-5 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 aspect-[16/10] relative text-left focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              <img src="./assets/img/sistema-monitoreo.png" alt="Interfaz del sistema local de registro y búsqueda operativa (datos de demostración)" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-slate-950/75 backdrop-blur-sm text-[10px] font-mono text-slate-200 opacity-0 group-hover:opacity-100 transition-opacity">
+                Ampliar ↗
+              </span>
+            </button>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-mono text-[11px] font-semibold">
+                Intranet • Sistemas Locales
+              </span>
+              <span class="text-[11px] font-mono text-slate-400">Vista Demo</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+              Sistema de Registro y Búsqueda de Incidentes
+            </h3>
+            <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-3">
+              Aplicación Intranet Multi-Terminal (Monitoreo Local)
+            </p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Sistema interno sin dependencia de nube externa diseñado para carga rápida, trazabilidad operativa y búsqueda histórica de eventos de vehículos y personas en centros de control.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Next.js / Flask</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">SQLite (Local-first)</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Multi-Terminal</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Red Local</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Uso interno (sin exposición a internet)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 3: Armería Vibra -->
+        <article data-category="web" class="project-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-sm transition-all duration-300">
+          <div>
+            <button type="button" data-preview="./assets/img/armeria-vibra.png" data-caption="Armería Vibra — Tienda minorista, canal mayorista y panel de administración" class="preview-trigger block w-full mb-5 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 aspect-[16/10] relative text-left focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              <img src="./assets/img/armeria-vibra.png" alt="Captura de pantalla de la plataforma web Armería Vibra" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-slate-950/75 backdrop-blur-sm text-[10px] font-mono text-slate-200 opacity-0 group-hover:opacity-100 transition-opacity">
+                Ampliar ↗
+              </span>
+            </button>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-mono text-[11px] font-semibold">
+                Full-Stack • Web &amp; SaaS
+              </span>
+              <a href="https://armeriavibra.com.ar" target="_blank" rel="noopener noreferrer" aria-label="Visitar Armería Vibra" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-cyan-500 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                </svg>
+              </a>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+              Armería Vibra
+            </h3>
+            <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-3">
+              Plataforma Web Comercial, Mayorista y Administrativa
+            </p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Aplicación web integral con catálogo minorista público, acceso mayorista protegido por roles, panel de administración de stock/precios y políticas de seguridad a nivel de fila (RLS).
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Next.js</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Tailwind CSS</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Supabase (RLS)</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Netlify</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">GitHub</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <a href="https://armeriavibra.com.ar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline">
+                Ver armeriavibra.com.ar →
+              </a>
+              <span class="text-[11px] font-mono text-slate-400">Repo privado</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 4: Asistente Automatizado de Agenda -->
+        <article data-category="ia" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-sm transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 font-mono text-[11px] font-semibold">
+                AI Agents • Automatización &amp; IA
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+              Asistente Automatizado de Agenda y Productividad
+            </h3>
+            <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-3">
+              Automatización &amp; Integraciones con LLM
+            </p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Flujos automatizados que interpretan mensajes en lenguaje natural vía Telegram mediante Google Gemini para agendar eventos, evitar superposiciones y consultar itinerarios semanales en Google Calendar.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2">
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">n8n</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Make</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Google Gemini API</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Telegram Bot</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Google Calendar</span>
+          </div>
+        </article>
+
+        <!-- Proyecto 5: Robótica Educativa & UTN -->
+        <article data-category="local" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-sm transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 font-mono text-[11px] font-semibold">
+                Hardware • Sistemas Locales
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+              Robótica Educativa &amp; Certificación UTN
+            </h3>
+            <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-3">
+              Hardware, Sensores &amp; Electrónica Aplicada
+            </p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Desarrollo de prototipos de seguridad y automatización escolar ("Proyecto: Acceso Escolar Seguro") junto a estudiantes de nivel secundario para certificaciones externas UTN.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2">
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Arduino Uno/Mega</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">C++</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">mBlock</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">LEGO EV3</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">Sensores PIR</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. STACK TÉCNICO & HABILIDADES -->
+    <section id="habilidades" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold">03 // Capacidades</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Stack Técnico &amp; Habilidades</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Pilar 1 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h3 class="font-bold text-base">Soporte Técnico &amp; Infraestructura</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            <li>• Diagnóstico de PCs y servidores</li>
+            <li>• Mantenimiento preventivo/correctivo</li>
+            <li>• Windows, Linux y macOS</li>
+            <li>• Recuperación con WinPE y Ventoy</li>
+            <li>• Impresoras térmicas y periféricos</li>
+          </ul>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3 class="font-bold text-base">Desarrollo Web &amp; Bases de Datos</h3>
+          <p class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 -mt-2">Flujo asistido por IA</p>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            <li>• Next.js &amp; JavaScript</li>
+            <li>• HTML5, CSS3 &amp; Tailwind CSS</li>
+            <li>• SQLite (Local-first) &amp; Supabase</li>
+            <li>• Despliegue en Netlify</li>
+            <li>• Control de versiones con GitHub</li>
+          </ul>
+        </div>
+
+        <!-- Pilar 3 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path>
+            </svg>
+          </div>
+          <h3 class="font-bold text-base">Inteligencia Artificial &amp; Automatización</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            <li>• Antigravity CLI &amp; Cursor</li>
+            <li>• Google Gemini / AI Studio</li>
+            <li>• Flujos automatizados con n8n</li>
+            <li>• Escenarios en Make</li>
+            <li>• Integración de APIs y Webhooks</li>
+          </ul>
+        </div>
+
+        <!-- Pilar 4 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <line x1="9" y1="1" x2="9" y2="4"></line>
+              <line x1="15" y1="1" x2="15" y2="4"></line>
+              <line x1="9" y1="20" x2="9" y2="23"></line>
+              <line x1="15" y1="20" x2="15" y2="23"></line>
+            </svg>
+          </div>
+          <h3 class="font-bold text-base">Robótica &amp; Electrónica</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            <li>• Placas Arduino (Uno / Mega)</li>
+            <li>• Programación en C++ y mBlock</li>
+            <li>• LEGO Mindstorms EV3</li>
+            <li>• Sensores PIR, rotación e inclinación</li>
+            <li>• Actuadores y servomotores</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FORMACIÓN ACADÉMICA -->
+    <section id="formacion" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold">04 // Educación</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Formación Académica</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Carrera en curso -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-cyan-500/40 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-semibold">
+                2026 – Actualidad
+              </span>
+              <span class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">27% completado</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Analista de Informática</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Universidad Nacional de San Antonio de Areco (UNSAdA)
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-1.5">
+              <span>6 materias aprobadas</span>
+              <span>En curso</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full" style="width: 27%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diplomatura -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-semibold">
+                Completada
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+              Diplomatura Universitaria en Programación Multiplataforma
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Universidad Nacional de San Antonio de Areco (UNSAdA)
+            </p>
+          </div>
+          <p class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+            Arquitectura de aplicaciones, lógica de programación y desarrollo multiplataforma.
+          </p>
+        </div>
+
+        <!-- UNLu -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-semibold">
+                Estudios Universitarios
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+              Licenciatura en Sistemas de Información
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Universidad Nacional de Luján (UNLu)
+            </p>
+          </div>
+          <p class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+            Cursado de materias troncales de programación estructurada, orientada a objetos y sistemas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACTO DIRECTO -->
+    <section id="contacto" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-20 -bottom-20 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="font-mono text-xs uppercase tracking-wider text-cyan-400 font-semibold">05 // Hablemos</span>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">
+              ¿Buscás soporte técnico confiable o implementar soluciones con IA?
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+              Estoy disponible para roles 100% remotos (Soporte IT N2/N3, Automatización No-Code/IA, Implementación SaaS) o propuestas híbridas en San Andrés de Giles y alrededores.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3.5">
+            <!-- Botón WhatsApp -->
+            <a href="https://wa.me/5492325415779" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition-all">
+              <span class="flex items-center gap-3">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                WhatsApp: 2325-415779
+              </span>
+              <span class="text-xs font-mono opacity-90">Escribir →</span>
+            </a>
+
+            <!-- Botón Copiar Email -->
+            <div class="flex items-center justify-between px-5 py-3.5 rounded-2xl bg-slate-800/90 border border-slate-700">
+              <div class="flex items-center gap-3 min-w-0">
+                <svg class="w-5 h-5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                <span id="emailText" class="text-sm font-mono text-slate-200 truncate">juanirosales20@gmail.com</span>
+              </div>
+              <button id="copyEmailBtn" type="button" class="ml-3 px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shrink-0 transition-colors">
+                Copiar
+              </button>
+            </div>
+
+            <!-- Enlace GitHub -->
+            <a href="https://github.com/Juanirosales" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-slate-800/50 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-sm transition-colors">
+              <span class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                </svg>
+                GitHub: github.com/Juanirosales
+              </span>
+              <span class="text-xs font-mono text-cyan-400">Ver perfil ↗</span>
+            </a>
+
+            <!-- Enlace Menú Giles -->
+            <a href="https://menugiles.com.ar" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-slate-800/50 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-sm transition-colors">
+              <span class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                Proyecto en vivo: menugiles.com.ar
+              </span>
+              <span class="text-xs font-mono text-cyan-400">Abrir ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 font-mono">
+      <p>© 2026 Juan Ignacio Rosales — San Andrés de Giles, Buenos Aires, Argentina.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/Juanirosales" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-500 transition-colors">GitHub</a>
+        <span>•</span>
+        <a href="https://github.com/Juanirosales/portfolio" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-500 transition-colors">Código de este portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL LIGHTBOX PARA CAPTURAS -->
+  <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Vista ampliada del proyecto">
+    <div class="relative max-w-5xl w-full bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+        <p id="modalCaption" class="text-xs sm:text-sm font-mono text-slate-300 truncate pr-4"></p>
+        <button id="closeModalBtn" type="button" aria-label="Cerrar vista previa" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors">
+          Cerrar ✕
+        </button>
+      </div>
+      <div class="bg-slate-950">
+        <img id="modalImage" src="" alt="Vista ampliada" class="w-full h-auto max-h-[80vh] object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS INTERACTIVOS -->
+  <script>
+    // 1. Alternar modo claro / oscuro
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlElement = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      htmlElement.classList.toggle('dark');
+    });
+
+    // 2. Menú móvil
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 3. Filtro interactivo de proyectos
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedFilter = btn.getAttribute('data-filter');
+
+        // Actualizar estilos de botones
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-cyan-600', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        });
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        btn.classList.add('bg-cyan-600', 'text-white', 'shadow-sm');
+
+        // Mostrar u ocultar tarjetas según categoría
+        projectCards.forEach(card => {
+          const cardCategory = card.getAttribute('data-category');
+          if (selectedFilter === 'todos' || cardCategory === selectedFilter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 4. Copiar Email con feedback visual (compatible con iframes y navegadores)
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const emailAddress = 'juanirosales20@gmail.com';
+
+    copyEmailBtn.addEventListener('click', () => {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = emailAddress;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const originalText = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = '¡Copiado!';
+        copyEmailBtn.classList.remove('bg-cyan-600', 'hover:bg-cyan-500');
+        copyEmailBtn.classList.add('bg-emerald-600');
+        setTimeout(() => {
+          copyEmailBtn.textContent = originalText;
+          copyEmailBtn.classList.remove('bg-emerald-600');
+          copyEmailBtn.classList.add('bg-cyan-600', 'hover:bg-cyan-500');
+        }, 2000);
+      } catch (err) {
+        console.error('No se pudo copiar el correo:', err);
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // 5. Lightbox para ampliar capturas de proyectos
+    const imageModal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalCaption = document.getElementById('modalCaption');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const previewTriggers = document.querySelectorAll('.preview-trigger');
+
+    const closeModal = () => {
+      imageModal.classList.add('hidden');
+      imageModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    previewTriggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        modalImage.src = trigger.getAttribute('data-preview');
+        modalCaption.textContent = trigger.getAttribute('data-caption') || '';
+        imageModal.classList.remove('hidden');
+        imageModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    imageModal.addEventListener('click', (e) => {
+      if (e.target === imageModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !imageModal.classList.contains('hidden')) closeModal();
+    });
+  </script>
+</body>
+</html>
